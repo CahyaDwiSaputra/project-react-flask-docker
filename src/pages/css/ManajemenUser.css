@@ -1,0 +1,83 @@
+/* -- User Management Header -- */
+.user-management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.search-wrapper {
+    position: relative;
+    width: 300px;
+}
+
+.search-wrapper .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9CA3AF;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.filter-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.role-filter {
+    padding: 0.75rem 1rem;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+/* -- User Table Styles -- */
+.role-tag, .status-tag {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 0.8rem;
+}
+
+.role-tag.role-petani {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+    border: 1px solid #BFDBFE;
+}
+.role-tag.role-penyuluh {
+    background-color: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FDE68A;
+}
+
+.status-tag.status-aktif {
+    background-color: #D1FAE5;
+    color: #065F46;
+}
+.status-tag.status-nonaktif {
+    background-color: #F3F4F6;
+    color: #4B5563;
+}
+
+.action-menu-btn {
+    background: none;
+    border: none;
+    color: #6B7280;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+/* Hover effect for table rows */
+tbody tr:hover {
+    background-color: #F9FAFB;
+}

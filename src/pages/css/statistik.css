@@ -1,0 +1,139 @@
+/* -- Page Header -- */
+.month-selector-wrapper {
+    position: relative; /* Kunci agar dropdown bisa diposisikan relatif terhadap wrapper */
+    display: inline-block;
+}
+
+.month-selector {
+    background-color: #fff;
+    border: 1px solid #D1D5DB;
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* --- PERBAIKAN: Animasi panah dropdown --- */
+.month-selector .chevron-icon {
+    transition: transform 0.3s ease;
+}
+.month-selector .chevron-icon.open {
+    transform: rotate(180deg);
+}
+
+/* --- PERBAIKAN: Styling dropdown agar rapi --- */
+.month-dropdown {
+    position: absolute;
+    top: 110%; /* Posisi tepat di bawah tombol */
+    right: 0;
+    background-color: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+    min-width: 100%; /* Lebar dropdown minimal sama dengan tombolnya */
+    overflow: hidden; /* Untuk border-radius yang rapi */
+    /* Animasi fade-in dan slide-down */
+    animation: fadeIn 0.2s ease-out;
+}
+
+.dropdown-item {
+    padding: 0.75rem 1.25rem;
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap; /* Mencegah teks turun baris */
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #F3F4F6;
+}
+
+/* Animasi Keyframes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* -- Summary Cards -- */
+.stats-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07);
+}
+
+.stat-header { display: flex; justify-content: space-between; align-items: center; color: #6B7280; margin-bottom: 1rem; }
+.stat-icon { font-size: 1.25rem; }
+.stat-body .stat-value { font-size: 2.25rem; font-weight: 700; display: block; color: #111827; }
+.stat-body .stat-change, .stat-body .stat-detail { font-size: 0.9rem; color: #6B7280; }
+.stat-body .stat-change.positive { color: #10B981; }
+.stat-body .stat-detail_positive { color: #10B981; font-weight: 500; }
+
+/* -- Chart Grid -- */
+.stats-chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.chart-card-stat {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+}
+.chart-card-stat h3 { margin-top: 0; }
+
+/* -- Bottom Summary -- */
+.bottom-summary-card {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+}
+.bottom-summary-card h3 { margin-top: 0; }
+
+.bottom-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    text-align: center;
+}
+.bottom-summary-item label { display: block; color: #6B7280; margin-bottom: 0.5rem; }
+.bottom-summary-item span { font-size: 1.75rem; font-weight: 600; color: #2E7D32; }
+
+/* -- Responsive -- */
+@media(max-width: 1200px) {
+    .stats-chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media(max-width: 768px) {
+    .stats-summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

@@ -1,0 +1,132 @@
+/* -- Page Header -- */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.online-status {
+    background-color: #ECFDF5;
+    color: #065F46;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-weight: 500;
+}
+
+/* -- Voice Control Card -- */
+.voice-control-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    border: 1px solid #E5E7EB;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.voice-control-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07);
+}
+
+.voice-icon-wrapper {
+    background-color: #EFF6FF;
+    color: #3B82F6;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+.voice-text { flex-grow: 1; }
+.voice-text h3 { margin: 0; }
+.voice-text p { margin: 0; color: #6B7280; }
+
+/* -- Device Grid -- */
+.device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.device-card {
+    background-color: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.device-card.offline { background-color: #F9FAFB; }
+
+.device-card:not(.offline):hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07);
+}
+
+/* === PERBAIKAN UTAMA DIMULAI DARI SINI === */
+
+.device-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Ubah ke flex-start agar badge tidak meregang */
+}
+.device-card-header h3 { margin: 0; }
+.device-card-header p { margin: 0; color: #6B7280; }
+
+/* Style baru untuk status badge */
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 0.8rem;
+    flex-shrink: 0; /* Mencegah badge menyusut */
+}
+
+.status-badge.status-online {
+    background-color: #D1FAE5;
+    color: #065F46;
+}
+.status-badge.status-offline {
+    background-color: #F3F4F6;
+    color: #4B5563;
+}
+/* === BATAS AKHIR PERBAIKAN === */
+
+
+.control-group { border-top: 1px solid #F3F4F6; padding-top: 1.5rem; }
+.control-group label { display: block; margin-bottom: 0.75rem; color: #374151; font-weight: 500; }
+.control-group label strong { color: #2E7D32; }
+
+/* ... (Sisa CSS Anda tidak berubah) ... */
+.status-btn { width: 100%; padding: 0.75rem; border-radius: 8px; border: none; font-weight: 700; font-size: 1rem; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.status-btn:active { transform: scale(0.98); box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
+.status-btn.on { background-color: #34D399; color: #064E3B; }
+.status-btn.off { background-color: #F87171; color: #7f1d1d; }
+.frequency-slider { width: 100%; cursor: pointer; -webkit-appearance: none; appearance: none; height: 8px; background: #e5e7eb; border-radius: 5px; outline: none; }
+.frequency-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; background: #2E7D32; border-radius: 50%; cursor: pointer; transition: transform 0.2s ease; }
+.frequency-slider::-moz-range-thumb { width: 20px; height: 20px; background: #2E7D32; border-radius: 50%; cursor: pointer; transition: transform 0.2s ease; }
+.frequency-slider:active::-webkit-slider-thumb { transform: scale(1.2); }
+.frequency-slider:active::-moz-range-thumb { transform: scale(1.2); }
+.schedule-toggle { display: flex; justify-content: space-between; align-items: center; }
+.schedule-toggle p { margin: 0; font-size: 0.9rem; color: #6B7280; }
+.toggle-switch { width: 50px; height: 28px; background-color: #E5E7EB; border-radius: 9999px; padding: 4px; cursor: pointer; transition: background-color 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.toggle-switch.active { background-color: #2E7D32; }
+.toggle-knob { width: 20px; height: 20px; background-color: white; border-radius: 50%; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.toggle-switch.active .toggle-knob { transform: translateX(22px); }
+.device-card.offline .status-btn, .device-card.offline .frequency-slider, .device-card.offline .toggle-switch { opacity: 0.5; cursor: not-allowed; }
+.device-card.offline:hover { transform: none; box-shadow: none; }
+
+/* Responsive */
+@media(max-width: 768px) {
+    .voice-control-card {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+}

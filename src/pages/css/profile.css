@@ -1,0 +1,177 @@
+/* -- Profile Page Specific Styles -- */
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.profile-subtitle {
+    margin-top: 0;
+    color: #6B7280;
+    margin-bottom: 2rem;
+}
+
+.btn-edit-profile {
+    background-color: #2E7D32;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.profile-card-left {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid #E5E7EB;
+    text-align: center;
+}
+
+.avatar-section .profile-avatar {
+    font-size: 6rem;
+    color: #D1D5DB;
+    background-color: #F3F4F6;
+    border-radius: 50%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.avatar-section h2 {
+    margin: 0.5rem 0;
+    font-size: 1.5rem;
+}
+
+.avatar-section p {
+    margin: 0;
+    color: #6B7280;
+}
+
+.contact-info {
+    margin-top: 1.5rem;
+    text-align: left;
+    color: #4B5563;
+}
+
+.contact-info p {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.profile-details-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.info-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #E5E7EB;
+}
+
+.info-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #E5E7EB;
+    padding-bottom: 1rem;
+}
+
+.info-header .info-icon {
+    font-size: 1.25rem;
+    color: #2E7D32;
+}
+
+.info-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.info-grid label {
+    display: block;
+    color: #6B7280;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.info-grid p {
+    margin: 0;
+    font-weight: 500;
+}
+
+.info-full-width {
+    grid-column: 1 / -1; /* Make item span full width */
+}
+
+.stats-card {
+    margin-top: 1.5rem;
+    background-color: #2E7D32;
+    color: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+.stats-card .info-header{
+    border-bottom: 1px solid #4ade80;
+}
+.stats-card .info-header h3,
+.stats-card .info-header .info-icon {
+    color: white;
+}
+
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.stat-item span {
+    font-size: 2.5rem;
+    font-weight: 700;
+    display: block;
+}
+
+.stat-item label {
+    font-size: 1rem;
+    color: #A7F3D0;
+}
+
+@media(max-width: 992px) {
+    .profile-grid {
+        grid-template-columns: 1fr; /* Layout menjadi satu kolom */
+    }
+}
+
+@media(max-width: 768px) {
+    .info-grid {
+        grid-template-columns: 1fr; /* Detail info juga menjadi satu kolom */
+    }
+    .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}

@@ -1,0 +1,440 @@
+/* -- Global Styles & Variables -- */
+:root {
+    --primary-color: #2E7D32;
+    --dark-color: #111827;
+    --text-color: #4B5563;
+    --light-gray-color: #F9FAFB;
+    --white-color: #ffffff;
+    --border-color: #E5E7EB;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    background-color: var(--white-color);
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 95%;
+    max-width: 1500px; /* Lebar maksimal untuk desktop */
+    margin: 0 auto;
+}
+
+/* -- Navbar (Desktop First) -- */
+.navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background-color: var(--white-color);
+    z-index: 1000;
+    padding: 1rem 0;
+    box-sizing: border-box;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo img { height: 50px; }
+
+/* Menu untuk Desktop (di tengah) */
+.nav-links-desktop {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links-desktop a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 1000;
+    transition: color 0.3s;
+}
+
+.nav-links-desktop a:hover { color: var(--primary-color); }
+
+/* Tombol di kanan */
+.nav-buttons-desktop .btn {
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.btn-login {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    margin-right: 0.5rem;
+}
+
+.btn-login:hover { background-color: var(--light-gray-color); }
+
+.btn-signup {
+    background-color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    color: var(--white-color);
+}
+
+.btn-signup:hover { opacity: 0.9; }
+
+/* Sembunyikan elemen mobile di desktop */
+.hamburger-menu { display: none; }
+.nav-menu-mobile { display: none; }
+
+
+/* -- Hero Section -- */
+.hero {
+    background-color: var(--white-color);
+    /* Menggunakan padding untuk mengatur jarak, bukan min-height */
+    padding: 6rem 0; /* Jarak atas dan bawah yang pas */
+    box-sizing: border-box;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+}
+
+.hero-text { text-align: left; }
+
+.hero-badge {
+    display: inline-block;
+    background-color: #ECFDF5;
+    color: var(--primary-color);
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--dark-color);
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    color: var(--text-color);
+    line-height: 1.7;
+    max-width: 500px;
+}
+
+.hero-image { text-align: center; }
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.btn-cta {
+    padding: 1rem 2.5rem;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.btn-cta:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* -- Sections Styling -- */
+.section { padding: 80px 0; }
+.bg-light { background-color: var(--light-gray-color); }
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+    font-weight: 700;
+}
+.section-subtitle {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 60px auto;
+    line-height: 1.6;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 60px;
+}
+.feature-card {
+    background: var(--white-color);
+    padding: 32px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+    border: 1px solid var(--border-color);
+}
+.feature-card .icon {
+    height: 64px;
+    width: 64px;
+    border-radius: 50%;
+    background-color: #ECFDF5;
+    color: var(--primary-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+}
+.feature-card h3 {
+    font-size: 1.4rem;
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+}
+.two-column-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+.two-column-layout.reverse .image-content { order: 2; }
+.two-column-layout h2 {
+    font-size: 2.2rem;
+    color: var(--dark-color);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+.two-column-layout p { line-height: 1.7; }
+.two-column-layout img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* -- CTA Section -- */
+.cta-section {
+    background-color: var(--primary-color);
+    padding: 80px 0;
+    text-align: center;
+    color: var(--white-color);
+}
+
+.cta-section h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.cta-section p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 2.5rem auto;
+    opacity: 0.9;
+}
+
+.btn-cta-white {
+    padding: 1rem 2.5rem;
+    background-color: var(--white-color);
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.btn-cta-white:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* -- Footer -- */
+.footer {
+    background-color: var(--primary-color);
+    color: #9CA3AF;
+    padding: 60px 0 20px 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col .footer-logo {
+    height: 40px;
+    margin-bottom: 1rem;
+}
+.footer-col h4 {
+    color: var(--white-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+.footer-col p, .footer-col a {
+    color: #9CA3AF;
+    text-decoration: none;
+    margin-bottom: 0.8rem;
+    display: block;
+    line-height: 1.6;
+}
+.footer-col a:hover { color: var(--primary-color); }
+.footer-col ul { list-style: none; padding: 0; }
+.footer-bottom {
+    border-top: 1px solid #374151;
+    text-align: center;
+    padding-top: 20px;
+    font-size: 0.9rem;
+}
+
+
+/*******************************************************/
+/****************** RESPONSIVE CSS *********************/
+/*******************************************************/
+
+@media (max-width: 992px) {
+    /* Sembunyikan elemen desktop di mobile */
+    .nav-links-desktop,
+    .nav-buttons-desktop {
+        display: none;
+    }
+
+    /* Tampilkan ikon hamburger */
+    .hamburger-menu {
+        display: block;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--dark-color);
+    }
+
+    /* Tampilkan menu mobile saat dibutuhkan */
+    .nav-menu-mobile {
+        display: block;
+        position: absolute;
+        top: 72px; /* Sesuaikan dengan tinggi navbar */
+        left: 0;
+        width: 100%;
+        background-color: var(--white-color);
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-in-out;
+    }
+
+    .nav-menu-mobile.active {
+        max-height: 500px;
+    }
+
+    .nav-menu-mobile ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .nav-menu-mobile li a {
+        display: block;
+        padding: 1rem 2rem;
+        text-decoration: none;
+        color: var(--dark-color);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-buttons-mobile {
+        padding: 1rem 2rem;
+    }
+
+    .nav-buttons-mobile .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+    
+    .nav-buttons-mobile .btn-login {
+        margin-bottom: 1rem;
+    }
+    
+    /* Atur ulang layout 2 kolom menjadi 1 kolom */
+    .hero-grid,
+    .two-column-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text, .hero-image {
+        text-align: center;
+    }
+    
+    .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image {
+        order: -1; /* Pindahkan gambar ke atas teks */
+        margin-top: 2rem;
+        margin-bottom: 0;
+    }
+    
+    .two-column-layout .image-content {
+        order: -1;
+        margin-bottom: 2rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .section, .hero, .cta-section {
+        padding: 60px 0;
+    }
+    
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+    .section-title, .cta-section h2 {
+        font-size: 2rem;
+    }
+    .two-column-layout h2 {
+        font-size: 1.8rem;
+    }
+    
+    .hero-grid {
+        gap: 2rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}

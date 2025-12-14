@@ -1,0 +1,22 @@
+/* -- IoT Page Header -- */
+.iot-header {
+    margin-bottom: 1.5rem;
+}
+
+/* -- Battery Level Styling -- */
+.battery-level {
+    font-weight: 600;
+}
+.battery-level.battery-high { color: #10B981; }
+.battery-level.battery-medium { color: #F59E0B; }
+.battery-level.battery-low { color: #EF4444; }
+
+/* Kita tidak perlu menulis ulang style untuk:
+   - .admin-card
+   - .table-responsive, table, th, td
+   - .search-wrapper
+   - .status-badge
+   - .action-buttons
+   karena kita mengimpornya dari ManajemenUser.css dan dashboard.css 
+   di dalam file PerangkatIoT.jsx
+*/

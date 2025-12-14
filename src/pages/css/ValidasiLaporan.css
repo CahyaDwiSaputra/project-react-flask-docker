@@ -1,0 +1,59 @@
+/* -- Validation Header -- */
+.validation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.action-buttons-wrapper {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-approve, .btn-reject {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-approve { background-color: #2E7D32; color: white; }
+.btn-reject { background-color: #DC2626; color: white; }
+
+.btn-approve:disabled, .btn-reject:disabled {
+    background-color: #E5E7EB;
+    color: #9CA3AF;
+    cursor: not-allowed;
+}
+
+/* -- Validation Table -- */
+.hama-tag, .status-tag {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 0.8rem;
+}
+
+.hama-tag.hama-tikus { background-color: #FEE2E2; color: #B91C1C; }
+.hama-tag.hama-wereng { background-color: #FEF3C7; color: #92400E; }
+.status-tag.status-pending { background-color: #FEF9C3; color: #854D0E; }
+
+.btn-detail {
+    background: none;
+    border: none;
+    color: #2E7D32;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+tbody tr.selected {
+    background-color: #F0FDF4; /* Warna hijau muda saat baris dipilih */
+}

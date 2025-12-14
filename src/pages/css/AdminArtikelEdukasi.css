@@ -1,0 +1,96 @@
+/* -- Article Header -- */
+.article-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+/* -- Admin Article Grid -- */
+.admin-article-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.admin-article-card {
+    background-color: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.card-icon-wrapper {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    background-color: #F0FDF4;
+    color: #16A34A;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.card-content h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.card-content .category-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 0.8rem;
+    margin-bottom: 0.75rem;
+}
+.category-tag.category-pengendalian { background-color: #FEE2E2; color: #B91C1C; }
+.category-tag.category-teknologi { background-color: #DBEAFE; color: #1E40AF; }
+.category-tag.category-tips { background-color: #D1FAE5; color: #065F46; }
+
+.card-content p {
+    color: #6B7280;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.date-author {
+    color: #9CA3AF;
+    font-size: 0.8rem;
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-card-edit, .btn-card-delete {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.btn-card-edit { color: #3B82F6; }
+.btn-card-edit:hover { background-color: #EFF6FF; }
+
+.btn-card-delete { color: #EF4444; }
+.btn-card-delete:hover { background-color: #FEF2F2; }

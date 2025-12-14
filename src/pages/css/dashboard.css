@@ -1,0 +1,160 @@
+/* -- TATA LETAK UTAMA -- */
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #F9FAFB;
+    font-family: 'Inter', sans-serif;
+}
+
+/* -- SIDEBAR STYLING -- */
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background-color: #2E7D32;
+    color: #ffffff;
+    padding: 1.5rem;
+    border-right: 1px solid #1e5221;
+    box-sizing: border-box;
+    
+    /* === KUNCI PERUBAHAN UTAMA === */
+    position: fixed; /* 1. Membuat sidebar "melayang" dan tetap di posisinya */
+    height: 100vh;   /* 2. Memastikan tingginya selalu 100% layar */
+    z-index: 1000;   /* 3. Memastikan sidebar selalu di paling depan */
+}
+
+/* ... (Style header dan navigasi sidebar tetap sama) ... */
+.sidebar-header { text-align: center; margin-bottom: 2.5rem; }
+.sidebar-header img { height: 40px; }
+.sidebar-nav ul { list-style: none; padding: 0; margin: 0; }
+.sidebar-nav li a {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.9rem 1.2rem; margin-bottom: 0.5rem;
+    border-radius: 8px; text-decoration: none; color: #D1FAE5;
+    font-weight: 500; transition: background-color 0.3s;
+}
+.sidebar-nav li a:hover { background-color: #388E3C; }
+.sidebar-nav li a.active { background-color: #10B981; color: #ffffff; font-weight: 600; }
+
+/* -- KONTEN UTAMA -- */
+.dashboard-content {
+    flex-grow: 1;
+    padding: 2rem 2.5rem;
+    
+    /* === KUNCI PERUBAHAN KEDUA === */
+    /* 4. Memberi jarak kiri agar konten tidak tertutup oleh sidebar */
+    margin-left: 260px; 
+}
+
+/* ... (Sisa kode CSS Anda dari sini tidak ada yang berubah) ... */
+.dashboard-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+.sidebar-toggle-btn { display: none; }
+.header-actions { display: flex; align-items: center; gap: 1.5rem; }
+.header-icon { font-size: 1.5rem; color: #6B7280; cursor: pointer; }
+.user-profile { display: flex; align-items: center; gap: 0.75rem; }
+.user-profile span { font-weight: 600; color: #111827; }
+.dashboard-content h1 { font-size: 2rem; font-weight: 700; color: #111827; margin-bottom: 2rem; }
+.sensor-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+.sensor-card { background-color: #ffffff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); border: 1px solid #E5E7EB; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.sensor-card:hover, .chart-card:hover, .action-card:hover, .articles-section:hover, .dashboard-footer:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+.sensor-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.sensor-card-header h3 { margin: 0; font-size: 1.1rem; color: #111827; }
+.status-dot { width: 10px; height: 10px; border-radius: 50%; }
+.status-dot.online { background-color: #34D399; }
+.status-dot.offline { background-color: #9CA3AF; }
+.sensor-card-main { display: flex; justify-content: space-between; align-items: flex-end; }
+.sensor-value { font-size: 2.25rem; font-weight: 700; color: #111827; }
+.btn-toggle { padding: 0.5rem 1.2rem; border: none; border-radius: 6px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.3s ease; }
+.btn-toggle.on { background-color: #10B981; color: white; }
+.btn-toggle.off { background-color: #F3F4F6; color: #4B5563; }
+.btn-toggle:disabled { background-color: #E5E7EB; color: #9CA3AF; cursor: not-allowed; }
+.sensor-card-details { margin-top: 1rem; display: flex; gap: 1.5rem; color: #6B7280; }
+.detail-item { display: flex; align-items: center; gap: 0.5rem; }
+.sensor-card.offline .sensor-value { color: #9CA3AF; }
+.chart-card, .action-card, .articles-section, .dashboard-footer { margin-top: 2rem; background-color: #ffffff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); border: 1px solid #E5E7EB; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.chart-card h2, .action-card h2, .articles-section h2 { margin-top: 0; }
+.chart-placeholder { width: 100%; height: 300px; background-color: #F3F4F6; display: flex; align-items: center; justify-content: center; color: #9CA3AF; border-radius: 8px; }
+.action-card { display: flex; justify-content: space-between; align-items: center; }
+.articles-header { display: flex; justify-content: space-between; align-items: center; }
+.articles-grid { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.article-card { border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; display: block; cursor: pointer; }
+.article-card img { width: 100%; height: 150px; object-fit: cover; }
+.article-card-content { padding: 1rem; }
+.article-card-content h3 { margin-top: 0; color: #111827; }
+.article-card-content p { color: #6B7280; }
+.btn-primary { background-color: #2E7D32; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.btn-secondary { background-color: transparent; border: 1px solid #D1D5DB; color: #374151; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.dashboard-footer { text-align: center; }
+.social-icons { display: flex; justify-content: center; gap: 1rem; margin: 1rem 0; font-size: 1.5rem; }
+
+/*******************************************************/
+/****************** RESPONSIVE CSS (MOBILE) *********************/
+/*******************************************************/
+
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+    }
+    .sidebar.mobile-active { transform: translateX(0); }
+    
+    /* Di mobile, konten utama tidak perlu margin kiri */
+    .dashboard-content {
+        margin-left: 0;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5); /* Warna hitam semi-transparan */
+        z-index: 999; /* Pastikan di bawah sidebar (z-index: 1000) tapi di atas konten */
+        opacity: 0;
+        animation: fadeIn 0.3s forwards;
+    }
+
+    @keyframes fadeIn {
+        to {
+            opacity: 1;
+        }
+    }
+
+    .sidebar-toggle-btn {
+        display: block;
+        margin-right: auto;
+    }
+    .dashboard-header { justify-content: space-between; }
+}
+/* Tambahkan di akhir file dashboard.css */
+.user-profile-link {
+    text-decoration: none; /* Menghilangkan garis bawah dari link */
+    color: inherit; /* Mewarisi warna teks dari parent */
+}
+/* Tambahkan di akhir file dashboard.css */
+.header-icon-link {
+    color: inherit;
+}
+.btn-logout {
+    background: none;
+    border: none;
+    color: #6B7280; /* Same color as other icons */
+    font-size: 1.5rem; /* Same size as other icons */
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-logout:hover {
+    background-color: #FEE2E2; /* Light red background on hover */
+    color: #EF4444; /* Red color on hover */
+}
